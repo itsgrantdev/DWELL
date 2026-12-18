@@ -1402,8 +1402,12 @@ const installStrip = document.getElementById("installStrip");
 const installButton = document.getElementById("installButton");
 
 function isDwellStandalone() {
-  return window.matchMedia("(display-mode: standalone)").matches ||
-    window.navigator.standalone === true;
+  return (
+    window.matchMedia("(display-mode: standalone)").matches ||
+    window.matchMedia("(display-mode: fullscreen)").matches ||
+    window.navigator.standalone === true ||
+    document.referrer.startsWith("android-app://")
+  );
 }
 
 function updateInstallUI() {
