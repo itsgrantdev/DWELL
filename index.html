@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="manifest" href="./manifest.json">
+<link rel="apple-touch-icon" href="./icons/dwell-icon-192.png">
+  <meta name="theme-color" content="#101b16">
+  <meta name="description" content="DWELL — A quieter place to grow in faith.">
+  <title>DWELL — Your Daily Faith Companion</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2" defer></script>
+<script src="script.js" defer></script>
+</head>
+<body>
+    <!-- DWELL AUTHENTICATION -->
+<div class="auth-screen" id="authScreen" hidden>
+  <div class="auth-card">
+    <a href="#" class="brand">DWELL<span>.</span></a>
+
+    <p class="auth-eyebrow">A QUIETER PLACE TO GROW</p>
+    <h1 id="authTitle">Welcome to DWELL.</h1>
+    <p id="authDescription">Make room for God's Word, every day.</p>
+
+    <form id="authForm">
+      <label for="authEmail">Email address</label>
+      <input type="email" id="authEmail" placeholder="you@example.com" required>
+
+      <label for="authPassword">Password</label>
+      <input type="password" id="authPassword" placeholder="At least 6 characters" required minlength="6">
+
+      <button type="submit" id="authSubmit">Create account</button>
+      <p id="authMessage" role="status"></p>
+    </form>
+
+    <button type="button" id="authSwitch">Already have an account? Sign in</button>
+
+    <button type="button" id="guestAccess">Continue as a guest</button>
+  </div>
+</div>
+<div class="app-shell">
+  <section class="install-strip" id="installStrip">
+  <div class="install-copy">
+    <strong>Take DWELL with you.</strong>
+    <span>Install the app for a more personal reading experience.</span>
+  </div>
+  <button class="install-button" id="installButton" type="button">
+    Install DWELL
+  </button>
+</section>
+  <header class="topbar">
+    <a href="#home" class="brand">DWELL<span>.</span><small>YOUR DAILY FAITH COMPANION</small></a>
+    <div class="header-actions">
+      <button class="icon-button" id="themeToggle" aria-label="Toggle theme"><span id="themeIcon">☾</span></button>
+     <button class="profile-button" id="profileButton" aria-label="Open profile">
+  G
+</button>
+    </div>
+  </header>
+
+  <main id="home" class="main-content">
+    <section class="hero">
+      <div class="hero-image"></div>
+      <div class="hero-overlay"></div>
+      <div class="hero-content">
+        <p class="eyebrow" id="currentDate">YOUR DAILY MOMENT</p>
+        <h1>A little time<br>with <em>Him.</em></h1>
+        <p class="hero-description">Slow down, breathe, and make room for what truly matters.</p>
+        <a href="#verse" class="primary-button">Begin today's reading <span>↗</span></a>
+      </div>
+      <div class="hero-caption"><span>A MOMENT OF STILLNESS</span><span>BE PRESENT</span></div>
+    </section>
+
+    <section class="content-section" id="verse">
+      <div class="section-heading">
+        <div><p class="eyebrow">SCRIPTURE FOR TODAY</p><h2>Verse of the day<span>.</span></h2></div>
+      </div>
+      <article class="verse-card">
+        <div class="verse-top"><span class="verse-tag">TODAY'S WORD</span><span class="verse-date" id="verseDate"></span></div>
+        <div class="verse-content">
+          <span class="quote-mark">“</span>
+          <h3 id="verseText">Thy word is a lamp unto my feet, and a light unto my path.</h3>
+          <p id="verseReference">PSALM 119:105 · KJV</p>
+        </div>
+        <div class="verse-footer">
+          <span class="verse-note">LET THE WORD DWELL IN YOU.</span>
+          <div class="verse-actions">
+            <button id="copyVerse" class="verse-action">↗ <span>Share</span></button>
+            <button id="bookmarkVerse" class="verse-action">♡ <span>Save</span></button>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <section class="content-section">
+      
+
+    <section class="content-section">
+      <div class="section-heading"><div><p class="eyebrow">YOUR WALK WITH THE WORD</p><h2>Keep growing<span>.</span></h2></div></div>
+      <div class="progress-card">
+        <div><span class="progress-label">TODAY'S READING</span><h3 id="progressTitle">A fresh start awaits.</h3><p id="progressDescription">Take a few moments to spend time in Scripture.</p></div>
+        <div class="progress-side"><div class="progress-circle" id="progressCircle"><span id="progressNumber">0%</span></div></div>
+        <button id="completeReading" class="progress-button">Mark today's reading complete</button>
+      </div>
+    </section>
+
+    <section class="content-section">
+      <div class="section-heading"><div><p class="eyebrow">MAKE YOURSELF AT HOME</p><h2>Explore DWELL<span>.</span></h2></div></div>
+      <div class="explore-grid">
+        <a href="#bible" class="explore-card"><div class="explore-icon">▤</div><h3>The Bible</h3><p>Read and discover Scripture.</p><span class="explore-arrow">↗</span></a>
+        <a href="#prayer" class="explore-card"><div class="explore-icon">☼</div><h3>Prayer</h3><p>Make space for conversation with God.</p><span class="explore-arrow">↗</span></a>
+        <a href="#plans" class="explore-card"><div class="explore-icon">⌁</div><h3>Reading plans</h3><p>Build a consistent reading habit.</p><span class="explore-arrow">↗</span></a>
+        <a href="#saved" class="explore-card"><div class="explore-icon">♡</div><h3>Saved verses</h3><p>Keep the words that speak to you.</p><span class="explore-arrow">↗</span></a>
+      </div>
+    </section>
+
+    <section class="bible-section content-section" id="bible">
+      <div class="bible-heading">
+        <p class="eyebrow">THE WORD OF GOD</p>
+        <h2>Explore the <em>Scriptures.</em></h2>
+        <p class="bible-intro">Take your time. Read, reflect, and discover the Word.</p>
+      </div>
+      <div class="bible-reader">
+        <div class="bible-reader-top">
+  <div>
+    <span class="bible-version-label">YOUR BIBLE</span>
+    <h3 id="bibleVersionName">King James Version</h3>
+  </div>
+  <span class="bible-version-badge" id="bibleVersionBadge">KJV</span>
+</div>
+
+<div class="translation-control">
+  <label for="bibleTranslationSelect">BIBLE TRANSLATION</label>
+   <select id="bibleTranslationSelect">
+    <option value="kjv">King James Version (KJV)</option>
+    <option value="web">World English Bible (WEB)</option>
+  </select>
+</div>
+        <div class="bible-search"><span>⌕</span><input type="search" id="bibleSearchInput" placeholder="Find a book of the Bible..." aria-label="Find a Bible book"></div>
+        <div class="bible-selectors">
+  <label>
+    <span>BOOK</span>
+    <select id="bibleBookSelect">
+      <option value="">Choose a book</option>
+    </select>
+  </label>
+
+  <label>
+    <span>CHAPTER</span>
+    <select id="bibleChapterSelect" disabled>
+      <option value="">Choose a chapter</option>
+    </select>
+  </label>
+
+  <label>
+    <span>VERSE</span>
+    <select id="bibleVerseSelect" disabled>
+      <option value="">Choose a verse</option>
+    </select>
+  </label>
+</div>
+        <div class="bible-browser">
+          <div class="bible-browser-heading"><h3>Books of the Bible</h3><span>66 BOOKS</span></div>
+          <div class="bible-testament-tabs">
+            <button class="testament-tab active" id="oldTestamentTab" type="button">Old Testament</button>
+            <button class="testament-tab" id="newTestamentTab" type="button">New Testament</button>
+          </div>
+          <div class="bible-book-list" id="bibleBookList"><p class="bible-loading">Loading books…</p></div>
+        </div>
+        <div class="bible-passage" id="biblePassage">
+          <div class="bible-empty-state"><span class="bible-empty-mark">✧</span><h3>Your reading begins here.</h3><p>Select a book and chapter to prepare your reading.</p></div>
+        </div>
+        <p class="bible-status" id="bibleStatus" role="status">Book and chapter navigation is ready. NKJV text connection is not yet configured.</p>
+      </div>
+    </section>
+
+   <section class="content-section" id="prayer">
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">YOUR PERSONAL PRAYER SPACE</p>
+      <h2>A place to be still<span>.</span></h2>
+    </div>
+  </div>
+
+  <div class="prayer-card">
+    <p class="prayer-intro">
+      Take a moment. Write what's on your heart.
+    </p>
+
+    <label for="prayerTitle">Prayer title</label>
+    <input id="prayerTitle" type="text" placeholder="e.g. Gratitude">
+
+    <label for="prayerText">Your prayer</label>
+    <textarea id="prayerText" rows="6"
+      placeholder="Write your prayer here..."></textarea>
+
+    <button id="savePrayer" class="progress-button" type="button">
+      Save prayer
+    </button>
+
+    <div id="prayerList"></div>
+  </div>
+</section>
+   <section class="content-section" id="plans">
+  <div class="section-heading">
+    <div>
+      <p class="eyebrow">GROW IN THE WORD</p>
+      <h2>Reading journeys<span>.</span></h2>
+      <p>Thoughtfully guided paths through Scripture, one day at a time.</p>
+    </div>
+  </div>
+
+  <div class="journey-library">
+    <div class="journey-featured">
+      <p class="eyebrow">FEATURED JOURNEY</p>
+      <h3>Foundations of Faith</h3>
+      <p>Build a deeper understanding of faith, grace, trust and God's promises.</p>
+      <span>7 DAYS · BEGINNER</span>
+      <button type="button" id="featuredJourneyButton">Explore journey</button>
+    </div>
+
+    <div class="journey-filters">
+      <input type="search" id="journeySearch" placeholder="Search reading journeys...">
+
+      <select id="journeyCategory">
+        <option value="all">All categories</option>
+        <option value="faith">Faith</option>
+        <option value="prayer">Prayer</option>
+        <option value="growth">Spiritual growth</option>
+        <option value="peace">Peace & trust</option>
+      </select>
+
+      <select id="journeyDuration">
+        <option value="all">Any duration</option>
+        <option value="7">7 days</option>
+        <option value="14">14 days</option>
+        <option value="21">21 days</option>
+        <option value="30">30 days</option>
+      </select>
+    </div>
+
+    <div id="journeyList"></div>
+    <div id="journeyDetails" hidden></div>
+  </div>
+</section>
+   <section class="content-section" id="saved">
+  <div class="section-heading saved-heading">
+    <div>
+      <p class="eyebrow">YOUR SCRIPTURE COLLECTION</p>
+      <h2>Words worth keeping<span>.</span></h2>
+      <p class="saved-description">
+        A personal collection of verses that speak to you.
+      </p>
+    </div>
+   
+  </div>
+
+  <div class="saved-library">
+    <div id="savedMessage">
+      Your favourite scriptures will appear here.
+    </div>
+    <div id="savedVerseList"></div>
+  </div>
+</section>
+  <footer class="footer"><a href="#home" class="footer-brand">DWELL<span>.</span></a><p>Make room for the Word.</p><span>© 2026 DWELL</span></footer>
+  <nav class="bottom-nav" aria-label="Main navigation">
+    <a href="#home" class="nav-item active"><span>⌂</span><small>Home</small></a>
+    <a href="#bible" class="nav-item"><span>▤</span><small>Bible</small></a>
+    <a href="#prayer" class="nav-item"><span>☼</span><small>Prayer</small></a>
+    <a href="#saved" class="nav-item"><span>♡</span><small>Saved</small></a>
+  </nav>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <!-- DWELL PROFILE -->
+<div class="profile-screen" id="profileScreen" hidden>
+  <div class="profile-card">
+    <button class="profile-close" id="closeProfile" aria-label="Close profile">
+      ×
+    </button>
+
+    <p class="eyebrow">YOUR ACCOUNT</p>
+    <h2>Welcome to your space.</h2>
+
+    <div class="profile-avatar">G</div>
+
+    <h3 id="profileEmail">Loading account...</h3>
+    <p>Your personal DWELL account</p>
+
+    <button id="signOutButton" class="sign-out-button">
+      Sign out
+    </button>
+  </div>
+</div>
+</div>
+</body>
+</html>

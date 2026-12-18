@@ -1,0 +1,26 @@
+{
+  "id": "./",
+  "name": "DWELL — Your Daily Faith Companion",
+  "short_name": "DWELL",
+  "description": "A quieter place to grow in faith.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#101b16",
+  "theme_color": "#101b16",
+  "orientation": "portrait-primary",
+  "icons": [
+    {
+      "src": "./icons/dwell-icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icons/dwell-icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}
