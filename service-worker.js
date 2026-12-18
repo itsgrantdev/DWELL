@@ -1,4 +1,4 @@
-const CACHE_NAME = "dwell-shell-v1";
+const CACHE_NAME = "dwell-shell-v2";
 
 const APP_SHELL = [
   "./",
