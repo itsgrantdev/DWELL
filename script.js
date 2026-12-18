@@ -159,8 +159,7 @@ function displayDailyVerse() {
   document.getElementById("verseReference").textContent =
     `${verse.reference} · KJV`;
 
-  document.getElementById("dailyReflection").textContent =
-    verse.reflection;
+
 }
 
 
@@ -1397,7 +1396,6 @@ initializeDwell();
 // ========================================
 
 let deferredInstallPrompt = null;
-
 const installStrip = document.getElementById("installStrip");
 const installButton = document.getElementById("installButton");
 
